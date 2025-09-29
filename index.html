@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ميكانيكا الموائع - د. هيام نظمي</title>
+    <style>
+        :root {
+            --primary: #1a5f7a;
+            --secondary: #159895;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --accent: #ffc107;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .university {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .course-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .instructor {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .instructor-contact {
+            text-align: center;
+            font-size: 1rem;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--secondary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0.8rem 0;
+        }
+        
+        .nav-item {
+            margin: 0 15px;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            margin: 30px 0;
+        }
+        
+        .content {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-left: 20px;
+        }
+        
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .sidebar-list {
+            list-style: none;
+        }
+        
+        .sidebar-item {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-link {
+            color: var(--dark);
+            text-decoration: none;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-link:hover {
+            background-color: rgba(26, 95, 122, 0.1);
+            color: var(--primary);
+        }
+        
+        /* Section Styles */
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .section-subtitle {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin: 25px 0 15px;
+        }
+        
+        /* Definition Box */
+        .definition-box {
+            background-color: #f0f8ff;
+            border-right: 5px solid var(--primary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .definition-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: right;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e9f7fe;
+        }
+        
+        /* Formula Styles */
+        .formula {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            font-family: 'Times New Roman', serif;
+            font-size: 1.2rem;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* List Styles */
+        ul, ol {
+            padding-right: 20px;
+            margin: 15px 0;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        /* Video Links */
+        .video-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .video-link {
+            background-color: var(--secondary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .video-link:hover {
+            background-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                margin-bottom: 30px;
+                margin-left: 0;
+            }
+            
+            .content {
+                margin-left: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-item {
+                margin: 5px 0;
+            }
+            
+            .course-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Highlight Box */
+        .highlight-box {
+            background-color: #fff9e6;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .highlight-title {
+            color: #e6a700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Diagram Placeholder */
+        .diagram {
+            background-color: #f8f9fa;
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            margin: 20px 0;
+            color: #666;
+        }
+        
+        /* Page Number */
+        .page-number {
+            text-align: left;
+            color: #999;
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="university">جامعة المنيا</div>
+            <h1 class="course-title">ميكانيكا الموائع</h1>
+            <div class="instructor">د. هيام نظمي بدر خلف</div>
+            <div class="instructor-contact">قسم الفيزياء - كلية العلوم - جامعة المنيا</div>
+            <div class="instructor-contact">hayannazme@mu.edu.eg</div>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container nav-container">
+            <div class="nav-item"><a href="#phases" class="nav-link">حالات المادة</a></div>
+            <div class="nav-item"><a href="#fluids-vs-solids" class="nav-link">الفرق بين الموائع والمواد الصلبة</a></div>
+            <div class="nav-item"><a href="#properties" class="nav-link">خصائص الموائع</a></div>
+            <div class="nav-item"><a href="#units" class="nav-link">الوحدات والأبعاد</a></div>
+            <div class="nav-item"><a href="#overview" class="nav-link">نظرة عامة</a></div>
+            <div class="nav-item"><a href="#pressure" class="nav-link">الضغط</a></div>
+            <div class="nav-item"><a href="#measurement" class="nav-link">قياس الضغط</a></div>
+        </div>
+    </nav>
+    
+    <div class="container main-content">
+        <div class="content">
+            <section id="phases" class="section">
+                <h2 class="section-title">حالات المادة</h2>
+                
+                <p>الحالات الثلاث الشائعة للمادة هي <strong>الصلبة، السائلة، والغازية</strong>.</p>
+                
+                <div class="definition-box">
+                    <div class="definition-title">المادة الصلبة</div>
+                    <p>لها شكل وحجم محددان. تتحمل قوى التشوه وتعود إلى شكلها الأصلي عند زوال القوة المؤثرة.</p>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">المادة السائلة</div>
+                    <p>لها حجم محدد ولكن يمكن أن تأخذ أي شكل حسب الوعاء الذي توضع فيه.</p>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">المادة الغازية</div>
+                    <p>يمكن أن تأخذ أي شكل ويمكن ضغطها بسهولة. ليس لها حجم محدد وتأخذ حجم الوعاء الذي توضع فيه.</p>
+                </div>
+                
+                <div class="highlight-box">
+                    <div class="highlight-title">الموائع (Fluids)</div>
+                    <p>تسمى <strong>السوائل والغازات معًا بالموائع</strong> لأنها تتدفق وتأخذ شكل الإناء الحاوي لها.</p>
+                </div>
+                
+                <h3 class="section-subtitle">خصائص الجسيمات في حالات المادة المختلفة</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الحالة</th>
+                            <th>المسافة بين الجسيمات</th>
+                            <th>الطاقة</th>
+                            <th>نوع الحركة</th>
+                            <th>الحجم</th>
+                            <th>الشكل</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>الصلبة</strong></td>
+                            <td>قريبة</td>
+                            <td>منخفضة</td>
+                            <td>اهتزازية</td>
+                            <td>محدد</td>
+                            <td>محدد</td>
+                        </tr>
+                        <tr>
+                            <td><strong>السائلة</strong></td>
+                            <td>قريبة</td>
+                            <td>متوسطة</td>
+                            <td>دورانية</td>
+                            <td>محدد</td>
+                            <td>غير محدد</td>
+                        </tr>
+                        <tr>
+                            <td><strong>الغازية</strong></td>
+                            <td>متباعدة</td>
+                            <td>عالية</td>
+                            <td>انتقالية</td>
+                            <td>غير محدد</td>
+                            <td>غير محدد</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="page-number">صفحة 2-4</div>
+            </section>
+            
+            <section id="fluids-vs-solids" class="section">
+                <h2 class="section-title">الفرق بين الموائع والمواد الصلبة</h2>
+                
+                <div class="definition-box">
+                    <div class="definition-title">المواد الصلبة</div>
+                    <p>يمكن للمادة الصلبة مقاومة إجهاد القص (Shear Stress) عن طريق الانحراف الثابت (Static Deflection).</p>
+                    <p>كمية الانحراف تتناسب مع مقدار الإجهاد المطبق حتى الوصول إلى حالة حدية معينة.</p>
+                    <p>عندما تكون قوة القص ثابتة، تتوقف المادة الصلبة عن التشوه.</p>
+                    <p>جزيئات المادة الصلبة تكون متراصة بشكل أكبر، لذا فإن قوى التجاذب بين جزيئات المادة الصلبة أكبر بكثير منها في الموائع.</p>
+                </div>
+                
+                <div class="diagram">
+                    رسم توضيحي: الانحراف الثابت في المادة الصلبة
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">الموائع</div>
+                    <p>أي إجهاد قص يطبق على المائع، مهما كان صغيرًا، سيؤدي إلى حركة ذلك المائع.</p>
+                    <p>يستمر المائع في التحرك والتشوه باستمرار طالما يتم تطبيق إجهاد القص.</p>
+                    <p>عند تطبيق قوة قص ثابتة، يستمر المائع في التشوه ويتوقف عند معدل تشوه معين.</p>
+                    <p>في الموائع، الإجهاد المطبق يتناسب مع معدل التشوه.</p>
+                    <p>يمكن أن يكون المائع إما سائلًا أو غازًا.</p>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">السائل (Liquid)</div>
+                    <p>يتكون من جزيئات متراصة نسبيًا مع قوى تماسك قوية تميل إلى الاحتفاظ بحجمه وسيشكل سطحًا حرًا في مجال الجاذبية إذا لم يكن محصورًا من الأعلى.</p>
+                    <p>أمثلة: الماء، الزيت، الزئبق، البنزين، الكحول، إلخ.</p>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">الغاز (Gas)</div>
+                    <p>يتمدد حتى يواجه جدران الوعاء ويملأ كل المساحة المتاحة. هذا لأن جزيئات الغاز متباعدة على نطاق واسع، وقوى التماسك بينها صغيرة جدًا.</p>
+                    <p>ليس للغاز حجم محدد، وعند تركه دون حصر، يشكل غلافًا جويًا يكون في الأساس هيدروستاتيكيًا.</p>
+                    <p>أمثلة: الهواء، الهيليوم، الهيدروجين، البخار، إلخ.</p>
+                </div>
+                
+                <div class="diagram">
+                    رسم توضيحي: سطح حر - سائل - غاز
+                </div>
+                
+                <h3 class="section-subtitle">الاختلافات بين المواد الصلبة والموائع</h3>
+                
+                <ul>
+                    <li>المادة الصلبة بشكل عام لها شكل خاص وتتغير في الحجم تحت حمل انضغاطي نقي.</li>
+                    <li>تقاوم التغير في الشكل دون تغير في الحجم تحت تأثير القوى المماسية.</li>
+                    <li>المسافة وحرية حركة الجزيئات صغيرة جدًا في المواد الصلبة، كبيرة في السوائل، وكبيرة جدًا في الغازات.</li>
+                    <li>الروابط بين الجزيئات قوية جدًا في المواد الصلبة، ضعيفة في السوائل، وضعيفة جدًا في الغازات.</li>
+                    <li>المواد الصلبة مدمجة وصلبة جدًا. أمثلة على المواد الصلبة: الفولاذ، الخشب، البلاستيك، إلخ.</li>
+                </ul>
+                
+                <div class="page-number">صفحة 5-9</div>
+            </section>
+            
+            <section id="properties" class="section">
+                <h2 class="section-title">خصائص الموائع</h2>
+                
+                <div class="definition-box">
+                    <div class="definition-title">الكثافة (Mass Density)</div>
+                    <p><strong>التعريف:</strong> كتلة المائع لكل وحدة حجم.</p>
+                    <div class="formula">
+                        ρ = كتلة المائع / حجم المائع
+                    </div>
+                    <p><strong>القيمة والوحدات:</strong> كثافة الماء هي 1 جم/سم³ أو 1000 كجم/م³</p>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">الكثافة الوزنية (Specific Weight)</div>
+                    <p><strong>التعريف:</strong> وزن المائع لكل وحدة حجم.</p>
+                    <div class="formula">
+                        W = وزن المائع / حجم المائع
+                    </div>
+                    <div class="formula">
+                        W أو γ = ρ × g
+                    </div>
+                    <p><strong>القيمة والوحدات:</strong> W للماء = 9810 نيوتن/م³، 9.81 كيلو نيوتن/م³، 1000 كجم قوة/م³ أو 981 داين/سم³</p>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">الحجم النوعي (Specific Volume)</div>
+                    <p><strong>التعريف:</strong> حجم المائع لكل وحدة وزن أو لكل وحدة كتلة.</p>
+                    <div class="formula">
+                        الحجم النوعي = حجم المائع / وزن المائع = حجم المائع / كتلة المائع
+                    </div>
+                    <p><strong>الوحدات:</strong> م³/نيوتن أو م³/كجم قوة أو سم³/داين = 1/γ = 1/ρ</p>
+                </div>
+                
+                <div class="page-number">صفحة 10</div>
+            </section>
+            
+            <section id="units" class="section">
+                <h2 class="section-title">الوحدات والأبعاد</h2>
+                
+                <p><strong>البعد (Dimension)</strong> هو اسم يصف الخصائص القابلة للقياس لجسم ما مثل الكتلة، الطول، ودرجة الحرارة، إلخ.</p>
+                
+                <p><strong>الوحدة (Unit)</strong> هي المعيار المقاس للبعد. الأبعاد المستخدمة يتم التعبير عنها في أربعة أبعاد أساسية وهي الكتلة، الطول، الزمن، ودرجة الحرارة.</p>
+                
+                <ul>
+                    <li><strong>الكتلة (M)</strong> - كجم (kg)</li>
+                    <li><strong>الطول (L)</strong> - م (m)</li>
+                    <li><strong>الزمن (T)</strong> - ث (s)</li>
+                    <li><strong>درجة الحرارة (t)</strong> - °م أو كلفن (K)</li>
+                </ul>
+                
+                <h3 class="section-subtitle">الوحدات المشتقة الهامة</h3>
+                
+                <div class="definition-box">
+                    <div class="definition-title">1. الكثافة (Density)</div>
+                    <p>الكتلة لكل وحدة حجم = كجم/م³</p>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">2. نيوتن (Newton)</div>
+                    <p>وحدة القوة معبرًا عنها بدلالة الكتلة والتسارع، وفقًا لقانون نيوتن الثاني للحركة.</p>
+                    <p>النيوتن هو تلك القوة التي عند تطبيقها على كتلة مقدارها 1 كجم تعطي تسارعًا مقداره 1 م/ث².</p>
+                    <div class="formula">
+                        F = الكتلة × التسارع = كجم.م/ث² = نيوتن
+                    </div>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">3. باسكال (Pascal)</div>
+                    <p>الباسكال هو الضغط الناتج عن قوة مقدارها 1 نيوتن مطبقة بشكل منتظم على مساحة 1 م².</p>
+                    <div class="formula">
+                        الضغط = القوة لكل وحدة مساحة = نيوتن/م² = باسكال أو Pa
+                    </div>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">4. جول (Joule)</div>
+                    <p>الجول هو الشغل المبذول عندما يتم إزاحة نقطة تطبيق قوة مقدارها 1 نيوتن مسافة 1 متر.</p>
+                    <div class="formula">
+                        الشغل = القوة × المسافة = نيوتن.م = جول
+                    </div>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">5. واط (Watt)</div>
+                    <p>الواط يمكافئ شغلًا مقداره 1 جول يتم إنجازه في ثانية واحدة.</p>
+                    <div class="formula">
+                        القدرة = الشغل المبذول لكل وحدة زمن = جول/ثانية = واط
+                    </div>
+                </div>
+                
+                <div class="page-number">صفحة 11-12</div>
+            </section>
+            
+            <section id="overview" class="section">
+                <h2 class="section-title">نظرة عامة على ميكانيكا الموائع</h2>
+                
+                <p><strong>ميكانيكا الموائع</strong> هي في الأساس دراسة:</p>
+                <ol>
+                    <li>السلوك الفيزيائي للموائع وأنظمة الموائع والقوانين التي تحكم سلوكها.</li>
+                    <li>تأثير القوى على الموائع وأنماط الجريان الناتجة.</li>
+                </ol>
+                
+                <h3 class="section-subtitle">تصنيف دراسة ميكانيكا الموائع</h3>
+                
+                <div class="definition-box">
+                    <div class="definition-title">ديناميكا الموائع (Hydrodynamics)</div>
+                    <p>تتعامل مع دراسة حركة الموائع غير القابلة للانضغاط عمليًا (مثل السوائل، خاصة الماء، والغازات عند السرعات المنخفضة).</p>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">الهيدروليكا (Hydraulics)</div>
+                    <p>تتعامل مع جريان السوائل في الأنابيب والقنوات المفتوحة.</p>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">ديناميكا الغازات (Gas Dynamics)</div>
+                    <p>تتعامل مع جريان الموائع التي تخضع لتغيرات كبيرة في الكثافة، مثل جريان الغازات خلال الفوهات (Nozzles) بسرعات عالية.</p>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">الديناميكا الهوائية (Aerodynamics)</div>
+                    <p>تتعامل مع جريان الغازات (خاصة الهواء) حول الأجسام مثل الطائرات والصواريخ والسيارات بسرعات عالية أو منخفضة.</p>
+                </div>
+                
+                <h3 class="section-subtitle">تعريف ميكانيكا الموائع</h3>
+                
+                <ul>
+                    <li>ميكانيكا الموائع هي ذلك الفرع من العلوم الذي يتعامل مع سلوك الموائع (السوائل أو الغازات) في حالة السكون وكذلك في حالة الحركة.</li>
+                    <li>يتعامل هذا الفرع من العلوم مع الجوانب الساكنة والحركية والديناميكية للموائع.</li>
+                    <li>دراسة الموائع في حالة السكون تسمى <strong>استاتيكا الموائع (Fluid Statics)</strong>.</li>
+                    <li>دراسة الموائع في حالة الحركة، حيث لا تؤخذ قوى الضغط في الاعتبار، تسمى <strong>حركية الموائع (Fluid Kinematics)</strong>.</li>
+                    <li>عندما تؤخذ قوى الضغط في الاعتبار للموائع في حالة الحركة، يسمى هذا الفرع من العلوم <strong>ديناميكا الموائع (Fluid Dynamics)</strong>.</li>
+                </ul>
+                
+                <h3 class="section-subtitle">مجالات تطبيق ميكانيكا الموائع</h3>
+                
+                <ol>
+                    <li>تصميم مجموعة واسعة من المنشآت الهيدروليكية (السدود، القنوات، السواقي، إلخ) والآلات (المضخات، التوربينات، إلخ).</li>
+                    <li>تصميم شبكات معقدة من الضخ وخطوط الأنابيب لنقل السوائل. جريان الماء خلال الأنابيب وتوزيعه إلى خطوط الخدمة.</li>
+                    <li>أجهزة التحكم في الموائع سواء الهوائية أو الهيدروليكية.</li>
+                    <li>تصميم وتحليل التوربينات الغازية ومحركات الصواريخ والطائرات.</li>
+                    <li>توليد الطاقة من التوربينات الهيدروليكية والبخارية والغازية.</li>
+                    <li>الطرق والأجهزة لقياس الضغط والسرعة لمائع في حركة.</li>
+                </ol>
+                
+                <div class="page-number">صفحة 13-17</div>
+            </section>
+            
+            <section id="pressure" class="section">
+                <h2 class="section-title">الضغط (Pressure)</h2>
+                
+                <div class="definition-box">
+                    <div class="definition-title">تعريف الضغط</div>
+                    <p>الضغط هو القوة العمودية المبذولة بواسطة مائع مقسومة على المساحة التي تؤثر عليها القوة، وبالتالي له وحدات F/A.</p>
+                    <p>يمكن أن يكون نتيجة لقوة مطبقة (على سبيل المثال الضخ) أو هيدروستاتيكي (وزن عمود من المائع).</p>
+                    <div class="formula">
+                        P = F / A
+                    </div>
+                    <p>الوحدة: باسكال (Pa) = نيوتن/م²</p>
+                    <p>1 ضغط جوي = 14.7 رطل/بوصة² = 1.01×10⁵ باسكال = 101 كيلوباسكال</p>
+                </div>
+                
+                <p>نفس القوة المطبقة على مساحة أصغر تؤدي إلى ضغط أكبر - فكر في وخز بالون بإصبعك ثم بإبرة.</p>
+                
+                <h3 class="section-subtitle">وحدات الضغط</h3>
+                
+                <p>الوحدة للضغط هي الباسكال (Pa)، والتي تساوي (نيوتن/م² أو كجم/م.ث²).</p>
+                
+                <ul>
+                    <li>1 بار = 10⁵ باسكال = 0.1 ميجاباسكال = 100 كيلوباسكال</li>
+                    <li>1 ضغط جوي = 101,325 باسكال</li>
+                    <li>1 ضغط جوي = 1.01325 بار</li>
+                </ul>
+                
+                <h3 class="section-subtitle">الضغط في السوائل</h3>
+                
+                <p>الضغط الناتج عن عمود طويل من مائع غير قابل للانضغاط يعتمد على الارتفاع.</p>
+                
+                <p>القوة للأسفل هي:</p>
+                <div class="formula">
+                    F = mg<br>
+                    F = ρVg<br>
+                    F = ρhAg
+                </div>
+                
+                <p>الضغط (غير اتجاهي!) هو:</p>
+                <div class="formula">
+                    P = F / A = ρgh
+                </div>
+                
+                <p>جميع النقاط عند نفس العمق تكون عند نفس الضغط؛ وإلا، لا يمكن أن يكون المائع في حالة اتزان.</p>
+                <p>الضغط عند العمق h لا يعتمد على شكل الوعاء الذي يحمل المائع.</p>
+                
+                <div class="diagram">
+                    رسم توضيحي: الضغط عند العمق h في سائل
+                </div>
+                
+                <h3 class="section-subtitle">أنواع الضغط</h3>
+                
+                <div class="definition-box">
+                    <div class="definition-title">الضغط المقاس (Gauge Pressure)</div>
+                    <p>هو الضغط النسبي بالنسبة للضغط الجوي. الضغط المقاس موجب للضغوط فوق الضغط الجوي، وسالب للضغوط دونه.</p>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">الضغط المطلق (Absolute Pressure)</div>
+                    <p>هو مجموع الضغط المقاس والضغط الجوي:</p>
+                    <div class="formula">
+                        P<sub>abs</sub> = P<sub>g</sub> + P<sub>atm</sub>
+                    </div>
+                </div>
+                
+                <div class="definition-box">
+                    <div class="definition-title">الضغط الجوي (Atmospheric Pressure)</div>
+                    <p>هو مثال آخر على الضغط الناتج عن وزن مائع، في هذه الحالة بسبب وزن الهواء فوق ارتفاع معين.</p>
+                    <p>متوسط الضغط عند مستوى سطح البحر:</p>
+                    <div class="formula">
+                        1 ضغط جوي = P<sub>atm</sub> = 1.01 × 10⁵ نيوتن/م² = 101 كيلوباسكال
+                    </div>
+                </div>
+                
+                <div class="diagram">
+                    رسم توضيحي: الضغط الجوي عند مستوى سطح البحر
+                </div>
+                
+                <div class="page-number">صفحة 18-33</div>
+            </section>
+            
+            <section id="measurement" class="section">
+                <h2 class="section-title">قياس الضغط</h2>
+                
+                <div class="definition-box">
+                    <div class="definition-title">المانومتر (Manometer)</div>
+                    <p>فئة كاملة من المقاييس تستخدم خاصية أن الضغط الناتج عن وزن مائع يعطى بالعلاقة P = hρg.</p>
+                    <p>الضغط الجوي يدفع لأسفل على كل جانب بالتساوي لذا فإن تأثيره يلغي. إذا كان المائع أعمق على جانب واحد، فهناك ضغط أكبر على الجانب الأعمق، ويتدفق المائع بعيدًا عن ذلك الجانب حتى تتساوى الأعماق.</p>
+                </div>
+                
+                <div class="diagram">
+                    رسم توضيحي: المانومتر المفتوح للغلاف الجوي
+                </div>
+                
+                <p>لنفحص كيف يستخدم المانومتر لقياس الضغط:</p>
+                
+                <p>لنفترض أن أحد جانبي أنبوب U متصل ببعض مصادر الضغط P<sub>abs</sub> مثل بالون لعبة. ينتقل الضغط دون نقصان إلى المانومتر، ولم تعد مستويات المائع متساوية.</p>
+                
+                <p>إذا كانت P<sub>abs</sub> أكبر من الضغط الجوي، فإن P<sub>abs</sub> يمكنه دعم عمود من المائع بارتفاع h، ولذا يجب أن يبذل ضغطًا hρg أكبر من الضغط الجوي (الضغط المقاس P<sub>g</sub> موجب).</p>
+                
+                <p>إذا كانت P<sub>abs</sub> أقل من الضغط الجوي، فإن الضغط الجوي يمكنه دعم عمود من المائع بارتفاع h، ولذا تكون P<sub>abs</sub> أقل من الضغط الجوي بمقدار hρg (الضغط المقاس P<sub>g</sub> سالب).</p>
+                
+                <p><strong>المانومتر ذو الجانب المفتوح للغلاف الجوي هو جهاز مثالي لقياس الضغوط المقاسة.</strong> الضغط المقاس هو P<sub>g</sub> = hρg ويتم إيجاده بقياس h.</p>
+                
+                <div class="diagram">
+                    رسم توضيحي: المانومتر مع معادلات الضغط
+                </div>
+                
+                <p>غالبًا ما تستخدم مانومترات الزئبق لقياس ضغط الدم الشرياني:</p>
+                <ul>
+                    <li><strong>الضغط الانقباضي (Systolic Pressure)</strong>: هو ضغط الدم الأقصى.</li>
+                    <li><strong>الضغط الانبساطي (Diastolic Pressure)</strong>: هو ضغط الدم الأدنى.</li>
+                </ul>
+                
+                <div class="definition-box">
+                    <div class="definition-title">البارومتر (Barometer)</div>
+                    <p>جهاز يقيس الضغط الجوي.</p>
+                    <p>يخترع بواسطة تورشيلي (1608-47).</p>
+                    <p>يقيس الضغط الجوي P<sub>0</sub> بينما يتغير مع الطقس.</p>
+                    <p>النهاية المغلقة هي تقريبًا فراغ (P = 0).</p>
+                    <p>ضغط جوي قياسي واحد = 1.013 × 10⁵ باسكال.</p>
+                </div>
+                
+                <div class="formula">
+                    P<sub>0</sub> = ρ<sub>Hg</sub>gh
+                </div>
+                
+                <p><strong>ما ارتفاع عمود الزئبق؟</strong></p>
+                
+                <div class="formula">
+                    h = P<sub>0</sub> / (ρ<sub>Hg</sub>g) = 1.013 × 10⁵ باسكال / (13.6 × 10³ كجم/م³)(9.80 م/ث²) = 0.760 م
+                </div>
+                
+                <p><strong>1 ضغط جوي = 760 ملم من الزئبق = 29.92 بوصة من الزئبق</strong></p>
+                
+                <p><strong>ما ارتفاع عمود الماء؟</strong></p>
+                
+                <div class="formula">
+                    h = P<sub>0</sub> / (ρ<sub>water</sub>g) = 1.013 × 10⁵ باسكال / (1.0 × 10³ كجم/م³)(9.80 م/ث²) = 10.34 م
+                </div>
+                
+                <p><strong>الحد الأقصى للارتفاع لمضخة الشفط</strong></p>
+                
+                <div class="diagram">
+                    رسم توضيحي: البارومتر
+                </div>
+                
+                <h3 class="section-subtitle">فيديوهات توضيحية</h3>
+                
+                <div class="video-links">
+                    <a href="https://www.youtube.com/watch?v=ikt-MxC3_1o" class="video-link" target="_blank">فيديو 1</a>
+                    <a href="https://www.youtube.com/watch?v=KChVGp3yOTc" class="video-link" target="_blank">فيديو 2</a>
+                    <a href="https://www.youtube.com/watch?v=EH6e2JuxAho" class="video-link" target="_blank">فيديو 3</a>
+                    <a href="https://www.youtube.com/watch?v=Y14RRZ3ZM7g" class="video-link" target="_blank">فيديو 4</a>
+                    <a href="https://www.youtube.com/watch?v=b5SqYuWT4-4" class="video-link" target="_blank">فيديو 5</a>
+                </div>
+                
+                <div class="page-number">صفحة 34-44</div>
+            </section>
+        </div>
+        
+        <aside class="sidebar">
+            <h3 class="sidebar-title">محتويات المقرر</h3>
+            <ul class="sidebar-list">
+                <li class="sidebar-item"><a href="#phases" class="sidebar-link">• حالات المادة</a></li>
+                <li class="sidebar-item"><a href="#fluids-vs-solids" class="sidebar-link">• الفرق بين الموائع والمواد الصلبة</a></li>
+                <li class="sidebar-item"><a href="#properties" class="sidebar-link">• خصائص الموائع</a></li>
+                <li class="sidebar-item"><a href="#units" class="sidebar-link">• الوحدات والأبعاد</a></li>
+                <li class="sidebar-item"><a href="#overview" class="sidebar-link">• نظرة عامة على ميكانيكا الموائع</a></li>
+                <li class="sidebar-item"><a href="#pressure" class="sidebar-link">• الضغط</a></li>
+                <li class="sidebar-item"><a href="#measurement" class="sidebar-link">• قياس الضغط</a></li>
+            </ul>
+            
+            <h3 class="sidebar-title">مواضيع ذات صلة</h3>
+            <ul class="sidebar-list">
+                <li class="sidebar-item"><a href="#" class="sidebar-link">• استاتيكا الموائع</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link">• حركية الموائع</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link">• ديناميكا الموائع</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link">• معادلة برنولي</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link">• اللزوجة</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link">• التوتر السطحي</a></li>
+            </ul>
+            
+            <h3 class="sidebar-title">روابط مفيدة</h3>
+            <ul class="sidebar-list">
+                <li class="sidebar-item"><a href="#" class="sidebar-link">• مكتبة الفيديو التعليمي</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link">• تمارين محلولة</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link">• امتحانات سابقة</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link">• مراجع إضافية</a></li>
+            </ul>
+        </aside>
+    </div>
+    
+    <footer>
+        <div class="container footer-content">
+            <p>ميكانيكا الموائع - محاضرة 1</p>
+            <p>د. هيام نظمي بدر خلف - قسم الفيزياء - كلية العلوم - جامعة المنيا</p>
+            <p>hayannazme@mu.edu.eg</p>
+            <p>جميع الحقوق محفوظة &copy; 2025</p>
+        </div>
+    </footer>
+</body>
+</html>
